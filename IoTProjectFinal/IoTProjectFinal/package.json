@@ -1,0 +1,14 @@
+{
+  "name": "iot-web-frontend",
+  "version": "1.0.0",
+  "description": "IoT Smart Garden Web Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6"
+  }
+}

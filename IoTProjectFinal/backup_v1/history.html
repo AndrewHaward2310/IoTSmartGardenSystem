@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History Data</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">🌱</div>
+
+        <nav class="sidebar-menu">
+
+            <!-- DASHBOARD -->
+            <a href="#"
+            class="nav-item has-submenu"
+            id="dashboardToggle"
+            data-dashboard="1">
+
+                <i class="fas fa-chart-line"></i>
+                <span class="nav-text">Dashboard</span>
+                <i class="fas fa-chevron-down arrow"></i>
+            </a>
+
+            <!-- SUBMENU DASHBOARD -->
+            <div class="submenu" id="dashboardMenu">
+                <div class="submenu-title">DASHBOARD LIST</div>
+                <a href="#" class="dashboard-link" data-index="1">Dashboard 1</a>
+                <a href="#" class="dashboard-link" data-index="2">Dashboard 2</a>
+                <a href="#" class="dashboard-link" data-index="3">Dashboard 3</a>
+                <hr>
+
+                <a href="dashboard_add.html" class="add-dashboard">
+                    <i class="fas fa-plus-circle"></i>
+                    Add Dashboard
+                </a>
+            </div>
+
+            <!-- HISTORY -->
+            <a href="history.html" class="nav-item active">
+                <i class="fas fa-history"></i>
+                <span class="nav-text">History</span>
+            </a>
+
+            <!-- NOTIFICATION -->
+            <a href="notification.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span class="nav-text">Notification</span>
+            </a>
+
+            <!-- ACCOUNT -->
+            <a href="account.html" class="nav-item" id="accountMenu">
+                <i class="fas fa-user-cog"></i>
+                <span class="nav-text">Account</span>
+            </a>
+
+            <!-- LOGOUT -->
+            <a href="login.html" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="nav-text">Logout</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <h1>History Data</h1>
+        </header>
+
+        <!-- FILTER BOX -->
+        <div class="create-account-box">
+            <h3>Filter History</h3>
+            <div class="create-account-form">
+                <label for="dashboardSelect">Select Dashboard:</label>
+                <select id="dashboardSelect">
+                    <option value="dashboard1">Dashboard 1</option>
+                    <option value="dashboard2">Dashboard 2</option>
+                    <option value="dashboard3">Dashboard 3</option>
+                </select>
+
+                <label for="startTime">Start Time:</label>
+                <input type="datetime-local" id="startTime">
+
+                <label for="endTime">End Time:</label>
+                <input type="datetime-local" id="endTime">
+
+                <button class="btn btn-create" onclick="filterHistory()">Filter</button>
+                <button class="btn btn-create" onclick="exportToExcel()">Export Excel</button>
+            </div>
+        </div>
+
+        <!-- HISTORY TABLE -->
+        <h3 class="section-title">History Table</h3>
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Timestamp</th>
+                            <th>Signal Name</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2025-12-27 14:00:00</td>
+                            <td>Temp Sensor</td>
+                            <td>25.3°C</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2025-12-27 14:05:00</td>
+                            <td>Humidity Sensor</td>
+                            <td>60%</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>2025-12-27 14:10:00</td>
+                            <td>Light Sensor</td>
+                            <td>800 Lux</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-controls" style="text-align:center; margin:20px 0;">
+            <label for="rowsPerPage">Rows per page:</label>
+            <select id="rowsPerPage" onchange="changeRowsPerPage()">
+                <option value="5">5</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+            </select>
+
+            <button class="btn" onclick="prevPage()">Prev</button>
+            <span id="pageInfo">Page 1 of 1</span>
+            <button class="btn" onclick="nextPage()">Next</button>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function filterHistory() {
+        alert("Filter History: backend logic chưa có, đây chỉ là demo HTML");
+    }
+    function exportToExcel() {
+        alert("Export Excel: có thể dùng SheetJS hoặc backend");
+    }
+</script>
+
+<script>
+  const role = localStorage.getItem("userRole");
+  if (role === "admin") {
+    const accountMenu = document.getElementById("accountMenu");
+    if (accountMenu) {
+      accountMenu.style.display = "flex";
+    }
+  }
+
+  const dashboardToggle = document.getElementById("dashboardToggle");
+  dashboardToggle.addEventListener("click", () => {
+    if (role === "admin") {
+      window.location.href = "dashboard_admin1.html";
+    } else if (role === "user") {
+      window.location.href = "dashboard_user1.html";
+    } else {
+      window.location.href = "dashboard_viewer1.html";
+    }
+  });
+
+  document.querySelectorAll(".dashboard-link").forEach(link => {
+    link.addEventListener("click", () => {
+      const index = link.dataset.index;
+
+      if (role === "admin") {
+        window.location.href = `dashboard_admin${index}.html`;
+      } else if (role === "user") {
+        window.location.href = `dashboard_user${index}.html`;
+      } else {
+        window.location.href = `dashboard_viewer${index}.html`;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

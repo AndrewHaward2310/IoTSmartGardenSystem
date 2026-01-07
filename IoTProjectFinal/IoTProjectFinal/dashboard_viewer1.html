@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden Dashboard (Modern UI)</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">🌱</div>
+
+        <nav class="sidebar-menu">
+
+            <!-- DASHBOARD -->
+                <a href="dashboard_viewer1.html"
+                class="nav-item has-submenu"
+                id="dashboardToggle">
+
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                    <i class="fas fa-chevron-down arrow"></i>
+                </a>
+
+            <!-- SUBMENU DASHBOARD -->
+            <div class="submenu" id="dashboardMenu">
+                <div class="submenu-title">DASHBOARD LIST</div>
+                <a href="dashboard_viewer1.html">Dashboard 1</a>
+                <a href="dashboard_viewer2.html">Dashboard 2</a>
+                <a href="dashboard_viewer3.html">Dashboard 3</a>
+
+                <hr>
+            </div>
+
+            <!-- HISTORY -->
+            <a href="history.html" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span class="nav-text">History</span>
+            </a>
+
+            <!-- NOTIFICATION -->
+            <a href="notification.html" class="nav-item">
+                <i class="fas fa-bell"></i>
+                <span class="nav-text">Notification</span>
+            </a>
+
+            <!-- LOGOUT -->
+            <a href="login.html" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="nav-text">Logout</span>
+            </a>
+
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <h1>Smart Garden Dashboard 1</h1>
+            <div id="real-time-clock" class="time-display">--:--:--</div>
+        </header>
+
+        <h2 class="section-title">Control Panel</h2>
+        <section class="grid-container">
+
+            <div class="data-card sensor-card temp-card">
+                <h3>Temperature 🌡️</h3>
+                <div class="value-box">
+                    <p class="sensor-value large-circle-value" id="temp-value">--</p>
+                    <span class="unit">°C</span>
+                </div>
+            </div>
+
+            <div class="data-card sensor-card humidity-card">
+                <h3>Humidity 💧</h3>
+                <div class="value-box">
+                    <p class="sensor-value large-circle-value" id="humidity-value">--</p>
+                    <span class="unit">%</span>
+                </div>
+            </div>
+
+            <div class="data-card sensor-card light-card">
+                <h3>Light Sensor 💡</h3>
+                <div class="signal-wrapper">
+                    <div id="light-indicator" class="signal-light off"></div>
+                    <span id="light-status-text" class="signal-text">OFF</span>
+                </div>
+            </div>
+
+            <div class="data-card weather-card">
+                <h3>Weather 🌤️</h3>
+                <div id="weather-details">
+                    <p class="weather-temp">-- °C</p>
+                    <p class="weather-condition">Loading...</p>
+                    <p class="weather-location">Hanoi, VN</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="chart-separator">
+
+        <section class="chart-section">
+            <h2 class="section-title">Data History Statistics</h2>
+            <div class="charts-container">
+                <div class="chart-box"><canvas id="tempChart"></canvas></div>
+                <div class="chart-box"><canvas id="humidityChart"></canvas></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="dashboard_viewer1.js"></script>
+</body>
+</html>

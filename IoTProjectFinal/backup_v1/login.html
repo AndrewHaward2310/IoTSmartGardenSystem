@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden - Login</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .inline-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .login-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+        }
+
+        .login-links a {
+            text-decoration: none;
+            color: #4CAF50;
+            cursor: pointer;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+    <h2 id="formTitle">Đăng Nhập Dashboard 🌱</h2>
+
+    <!-- ========== LOGIN FORM ========== -->
+    <form id="loginForm">
+
+        <!-- CHỌN QUYỀN -->
+        <div class="input-group">
+            <label>Phân quyền</label>
+            <select id="loginRole">
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+                <option value="viewer">Viewer</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Tên người dùng</label>
+            <input type="text" id="loginUsername" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="loginPassword" required>
+        </div>
+
+        <button type="submit" class="login-btn">Đăng Nhập</button>
+
+        <div class="login-links">
+            <span class="hint-text">Chưa có tài khoản?</span>
+            <a id="showRegister">Đăng ký</a>
+        </div>
+
+        <p id="loginMessage" class="error-message"></p>
+    </form>
+
+    <!-- ========== REGISTER FORM ========== -->
+    <form id="registerForm" style="display:none;">
+
+        <div class="input-group">
+            <label>Phân quyền</label>
+            <select id="registerRole">
+                <option value="user">User</option>
+                <option value="viewer">Viewer</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Tên người dùng</label>
+            <input type="text" id="registerUsername" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" id="registerPassword" required>
+        </div>
+
+        <div class="input-group">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" id="confirmPassword" required>
+        </div>
+
+        <button type="submit" class="login-btn">Đăng Ký</button>
+
+        <div class="login-links left">
+            <a id="showLogin">Quay lại đăng nhập</a>
+        </div>
+
+        <p id="registerMessage" class="error-message"></p>
+    </form>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

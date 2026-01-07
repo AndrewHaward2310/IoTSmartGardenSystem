@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="logo">🌱</div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="nav-text">Overview</span>
+                </a>
+                <a href="dashboard_admin1.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="gardens.html" class="nav-item">
+                    <i class="fas fa-seedling"></i>
+                    <span class="nav-text">Gardens</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span class="nav-text">History</span>
+                </a>
+                <a href="notification.html" class="nav-item active">
+                    <i class="fas fa-bell"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a href="account.html" class="nav-item" id="accountMenu">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>🔔 Notifications</h1>
+                <button class="btn btn-primary" onclick="markAllRead()">
+                    <i class="fas fa-check-double"></i> Mark All Read
+                </button>
+            </header>
+
+            <!-- Notification List -->
+            <div class="notifications-list" id="notificationsList">
+
+                <!-- Alert Notification -->
+                <div class="notification-card alert">
+                    <div class="notification-icon">⚠️</div>
+                    <div class="notification-content">
+                        <h4>High Temperature Alert</h4>
+                        <p>Temperature exceeded 35°C in Garden 1</p>
+                        <span class="notification-time">5 minutes ago</span>
+                    </div>
+                    <button class="btn" onclick="dismissNotification(this)"
+                        style="background: transparent; color: var(--text-muted);">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Info Notification -->
+                <div class="notification-card info">
+                    <div class="notification-icon">ℹ️</div>
+                    <div class="notification-content">
+                        <h4>Device Online</h4>
+                        <p>ESP32_P1 connected successfully</p>
+                        <span class="notification-time">1 hour ago</span>
+                    </div>
+                    <button class="btn" onclick="dismissNotification(this)"
+                        style="background: transparent; color: var(--text-muted);">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Success Notification -->
+                <div class="notification-card success">
+                    <div class="notification-icon">✅</div>
+                    <div class="notification-content">
+                        <h4>Watering Complete</h4>
+                        <p>Auto-watering schedule completed for Garden 2</p>
+                        <span class="notification-time">3 hours ago</span>
+                    </div>
+                    <button class="btn" onclick="dismissNotification(this)"
+                        style="background: transparent; color: var(--text-muted);">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .notification-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .notification-card:hover {
+            border-color: rgba(0, 217, 255, 0.3);
+        }
+
+        .notification-card.alert {
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .notification-card.info {
+            border-left: 4px solid var(--accent-cyan);
+        }
+
+        .notification-card.success {
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .notification-icon {
+            font-size: 2em;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            margin: 0 0 8px 0;
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .notification-content p {
+            margin: 0 0 8px 0;
+            color: var(--text-secondary);
+        }
+
+        .notification-time {
+            font-size: 0.85em;
+            color: var(--text-muted);
+        }
+    </style>
+
+    <script>
+        function markAllRead() {
+            alert("All notifications marked as read");
+        }
+
+        function dismissNotification(btn) {
+            const card = btn.closest('.notification-card');
+            card.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => card.remove(), 300);
+        }
+
+        // Check admin access for Account menu
+        const role = localStorage.getItem("userRole");
+        if (role !== "admin") {
+            const accountMenu = document.getElementById("accountMenu");
+            if (accountMenu) accountMenu.style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

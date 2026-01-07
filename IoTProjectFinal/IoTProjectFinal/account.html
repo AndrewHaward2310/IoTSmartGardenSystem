@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Account Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="logo">🌱</div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="nav-text">Overview</span>
+                </a>
+                <a href="dashboard_admin1.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="gardens.html" class="nav-item">
+                    <i class="fas fa-seedling"></i>
+                    <span class="nav-text">Gardens</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span class="nav-text">History</span>
+                </a>
+                <a href="notification.html" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a href="account.html" class="nav-item active">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>👤 Account Management</h1>
+            </header>
+
+            <!-- CREATE ACCOUNT -->
+            <div class="create-account-box">
+                <h3>Create New Account</h3>
+                <div class="create-account-form">
+                    <select id="newRole">
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                    <input type="text" id="newUsername" placeholder="Username">
+                    <input type="email" id="newEmail" placeholder="Email">
+                    <input type="password" id="newPassword" placeholder="Password">
+                    <button class="btn btn-primary" onclick="addAccount()">
+                        <i class="fas fa-plus"></i> Create Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- SEARCH BOX ACTIVE -->
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="activeSearch" placeholder="Search accounts..." onkeyup="filterAccounts()">
+            </div>
+
+            <!-- ACTIVE ACCOUNTS -->
+            <h3 class="section-title">✅ Active Accounts</h3>
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="activeAccountsBody">
+                    <tr>
+                        <td>admin</td>
+                        <td>admin@smartgarden.local</td>
+                        <td>Admin</td>
+                        <td>
+                            <button class="btn btn-delete" onclick="deleteAccount('admin')">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>testadmin</td>
+                        <td>testadmin@test.com</td>
+                        <td>Admin</td>
+                        <td>
+                            <button class="btn btn-delete" onclick="deleteAccount('testadmin')">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PENDING ACCOUNTS -->
+            <h3 class="section-title">⏳ Pending Accounts</h3>
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingAccountsBody">
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">No pending accounts</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="account.js"></script>
+    <script>
+        // Check admin access
+        const role = localStorage.getItem("userRole");
+        if (role !== "admin") {
+            alert("Access denied. Admin only.");
+            window.location.href = "dashboard_admin1.html";
+        }
+
+        function addAccount() {
+            const newRole = document.getElementById("newRole").value;
+            const username = document.getElementById("newUsername").value;
+            const email = document.getElementById("newEmail").value;
+            const password = document.getElementById("newPassword").value;
+
+            if (!newRole || !username || !email || !password) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            alert(`Account created:\nUsername: ${username}\nEmail: ${email}\nRole: ${newRole}`);
+        }
+
+        function deleteAccount(username) {
+            if (confirm(`Delete account "${username}"?`)) {
+                alert(`Account "${username}" deleted`);
+            }
+        }
+
+        function filterAccounts() {
+            const search = document.getElementById("activeSearch").value.toLowerCase();
+            // Filter logic here
+        }
+    </script>
+
+</body>
+
+</html>

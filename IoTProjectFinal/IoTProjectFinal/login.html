@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="login-body">
+
+    <div class="login-container">
+        <h2 id="formTitle">🌱 Smart Garden Login</h2>
+
+        <!-- ========== LOGIN FORM ========== -->
+        <form id="loginForm">
+
+            <!-- ROLE SELECT -->
+            <div class="input-group">
+                <label><i class="fas fa-user-shield"></i> Role</label>
+                <select id="loginRole">
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+
+            <div class="login-links">
+                <span class="hint-text">Don't have an account?</span>
+                <a id="showRegister">Register</a>
+            </div>
+
+            <p id="loginMessage" class="error-message"></p>
+        </form>
+
+        <!-- ========== REGISTER FORM ========== -->
+        <form id="registerForm" style="display:none;">
+
+            <div class="input-group">
+                <label><i class="fas fa-user-shield"></i> Role</label>
+                <select id="registerRole">
+                    <option value="user">User</option>
+                    <option value="viewer">Viewer</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Username</label>
+                <input type="text" id="registerUsername" placeholder="Choose username" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="registerEmail" placeholder="Enter email" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="registerPassword" placeholder="Choose password" required>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-lock"></i> Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fas fa-user-plus"></i> Register
+            </button>
+
+            <div class="login-links">
+                <a id="showLogin"><i class="fas fa-arrow-left"></i> Back to Login</a>
+            </div>
+
+            <p id="registerMessage" class="error-message"></p>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

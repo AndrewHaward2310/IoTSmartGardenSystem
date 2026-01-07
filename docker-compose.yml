@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:17.5-alpine3.22
+    container_name: postgres-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=andrew@20216207
+      - POSTGRES_DB=master-db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

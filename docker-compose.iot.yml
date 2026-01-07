@@ -1,0 +1,166 @@
+# ============================================
+# IoT Smart Garden System - Docker Compose
+# ============================================
+# PostgreSQL: Users, Gardens, Permissions
+# MongoDB: Sensor data, Device logs
+# Redis: Cache, Sessions
+# Mosquitto: MQTT Broker for ESP32
+# ============================================
+
+version: "3.8"
+
+services:
+  # ============ DATABASES ============
+  postgres:
+    image: postgres:17-alpine
+    container_name: iot-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: iot_admin
+      POSTGRES_PASSWORD: iot_secret_2026
+      POSTGRES_DB: smartgarden
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init-scripts/postgres:/docker-entrypoint-initdb.d
+    networks:
+      - iot-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U iot_admin -d smartgarden" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:7
+    container_name: iot-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: mongo_secret
+      MONGO_INITDB_DATABASE: smartgarden
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./init-scripts/mongodb:/docker-entrypoint-initdb.d
+    networks:
+      - iot-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/smartgarden --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: iot-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - iot-network
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============ MESSAGE BROKER ============
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: iot-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883" # MQTT
+      - "9001:9001" # WebSocket
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - iot-network
+
+  # ============ BACKEND SERVICES ============
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: iot-api-gateway
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - POSTGRES_URL=postgresql://iot_admin:iot_secret_2026@postgres:5432/smartgarden
+      - MONGO_URL=mongodb://root:mongo_secret@mongodb:27017/smartgarden?authSource=admin
+      - REDIS_URL=redis://redis:6379
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - JWT_SECRET=iot_jwt_secret_key_2026
+      - JWT_EXPIRES_IN=7d
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    networks:
+      - iot-network
+
+  mqtt-handler:
+    build:
+      context: ./services/mqtt-handler
+      dockerfile: Dockerfile
+    container_name: iot-mqtt-handler
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - MONGO_URL=mongodb://root:mongo_secret@mongodb:27017/smartgarden?authSource=admin
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    networks:
+      - iot-network
+
+  # ============ FRONTEND ============
+  web-frontend:
+    build:
+      context: ./IoTProjectFinal/IoTProjectFinal
+      dockerfile: Dockerfile
+    container_name: iot-web-frontend
+    restart: unless-stopped
+    ports:
+      - "8888:3000"
+    environment:
+      - NODE_ENV=production
+      - API_URL=http://api-gateway:3000
+    depends_on:
+      - api-gateway
+    networks:
+      - iot-network
+
+# ============ NETWORKS ============
+networks:
+  iot-network:
+    driver: bridge
+
+# ============ VOLUMES ============
+volumes:
+  pg_data:
+  mongo_data:
+  redis_data:

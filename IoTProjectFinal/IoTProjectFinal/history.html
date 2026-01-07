@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>History Data</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="logo">🌱</div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="nav-text">Overview</span>
+                </a>
+                <a href="dashboard_admin1.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="gardens.html" class="nav-item">
+                    <i class="fas fa-seedling"></i>
+                    <span class="nav-text">Gardens</span>
+                </a>
+                <a href="history.html" class="nav-item active">
+                    <i class="fas fa-history"></i>
+                    <span class="nav-text">History</span>
+                </a>
+                <a href="notification.html" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a href="account.html" class="nav-item" id="accountMenu">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h1>📜 History Data</h1>
+            </header>
+
+            <!-- FILTER BOX -->
+            <div class="create-account-box">
+                <h3>Filter History</h3>
+                <div class="create-account-form">
+                    <label for="dashboardSelect">Select Dashboard:</label>
+                    <select id="dashboardSelect">
+                        <option value="dashboard1">Dashboard 1</option>
+                        <option value="dashboard2">Dashboard 2</option>
+                        <option value="dashboard3">Dashboard 3</option>
+                    </select>
+
+                    <label for="startTime">Start Time:</label>
+                    <input type="datetime-local" id="startTime">
+
+                    <label for="endTime">End Time:</label>
+                    <input type="datetime-local" id="endTime">
+
+                    <button class="btn btn-primary" onclick="filterHistory()">Filter</button>
+                    <button class="btn" onclick="exportToExcel()"
+                        style="background: var(--accent-green); color: #000;">Export Excel</button>
+                </div>
+            </div>
+
+            <!-- HISTORY TABLE -->
+            <h3 class="section-title">📋 History Table</h3>
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Timestamp</th>
+                            <th>Signal Name</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td>1</td>
+                            <td>2025-12-27 14:00:00</td>
+                            <td>Temp Sensor</td>
+                            <td>25.3°C</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2025-12-27 14:05:00</td>
+                            <td>Humidity Sensor</td>
+                            <td>60%</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>2025-12-27 14:10:00</td>
+                            <td>Light Sensor</td>
+                            <td>ON</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination-controls"
+                style="text-align:center; margin:20px 0; display:flex; gap:12px; justify-content:center; align-items:center;">
+                <label for="rowsPerPage">Rows per page:</label>
+                <select id="rowsPerPage" onchange="changeRowsPerPage()"
+                    style="padding:8px; border-radius:6px; background:var(--card-bg); color:#fff; border:1px solid var(--card-border);">
+                    <option value="5">5</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+                <button class="btn btn-primary" onclick="prevPage()">Prev</button>
+                <span id="pageInfo" style="color:var(--text-secondary);">Page 1 of 1</span>
+                <button class="btn btn-primary" onclick="nextPage()">Next</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function filterHistory() { alert("Filter History: Coming soon!"); }
+        function exportToExcel() { alert("Export Excel: Coming soon!"); }
+        function prevPage() { alert("Previous page"); }
+        function nextPage() { alert("Next page"); }
+        function changeRowsPerPage() { alert("Changed rows per page"); }
+
+        // Check admin access for Account menu
+        const role = localStorage.getItem("userRole");
+        if (role !== "admin") {
+            const accountMenu = document.getElementById("accountMenu");
+            if (accountMenu) accountMenu.style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

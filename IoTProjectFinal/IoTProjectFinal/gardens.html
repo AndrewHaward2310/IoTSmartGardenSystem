@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Management - Smart Garden</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="logo">🌱</div>
+
+            <nav class="sidebar-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span class="nav-text">Overview</span>
+                </a>
+
+                <a href="dashboard_admin1.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+
+                <a href="gardens.html" class="nav-item active">
+                    <i class="fas fa-seedling"></i>
+                    <span class="nav-text">Gardens</span>
+                </a>
+
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span class="nav-text">History</span>
+                </a>
+
+                <a href="notification.html" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+
+                <a href="account.html" class="nav-item">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <div class="gardens-header">
+                <h1>🌿 Garden Management</h1>
+                <button class="btn btn-primary" onclick="openCreateModal()">
+                    <i class="fas fa-plus"></i> New Garden
+                </button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search gardens..." oninput="filterGardens()">
+            </div>
+
+            <!-- Gardens Grid -->
+            <div class="gardens-grid" id="gardensGrid">
+                <!-- Garden cards will be rendered here -->
+                <div class="garden-card skeleton">
+                    <div class="garden-card-header">
+                        <span class="icon">🌱</span>
+                        <h3>Loading...</h3>
+                    </div>
+                    <p class="garden-card-info">Loading garden data...</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===== CREATE/EDIT MODAL ===== -->
+    <div class="modal-overlay" id="gardenModal">
+        <div class="modal">
+            <h2 id="modalTitle">➕ Create New Garden</h2>
+
+            <form id="gardenForm" class="modal-form" onsubmit="submitGarden(event)">
+                <input type="hidden" id="gardenId">
+
+                <div class="input-group">
+                    <label for="gardenName">Garden Name *</label>
+                    <input type="text" id="gardenName" placeholder="e.g., Rooftop Garden" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="gardenLocation">Location</label>
+                    <input type="text" id="gardenLocation" placeholder="e.g., Floor 3, Building A">
+                </div>
+
+                <div class="input-group">
+                    <label for="gardenDescription">Description</label>
+                    <textarea id="gardenDescription" rows="3" placeholder="Enter garden description..."
+                        style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--card-border); border-radius:8px; color:var(--text-primary); resize:vertical;"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn" onclick="closeModal()"
+                        style="background:var(--card-bg); color:var(--text-secondary);">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Garden
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== DELETE CONFIRM MODAL ===== -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal" style="max-width: 400px; text-align: center;">
+            <h2 style="color: var(--accent-red);">⚠️ Delete Garden</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                Are you sure you want to delete <strong id="deleteGardenName"></strong>?<br>
+                This action cannot be undone.
+            </p>
+            <input type="hidden" id="deleteGardenId">
+            <div class="modal-actions" style="justify-content: center;">
+                <button type="button" class="btn" onclick="closeDeleteModal()"
+                    style="background:var(--card-bg); color:var(--text-secondary);">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-delete" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="gardens.js"></script>
+</body>
+
+</html>

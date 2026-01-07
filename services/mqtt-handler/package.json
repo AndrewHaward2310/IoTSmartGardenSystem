@@ -1,0 +1,14 @@
+{
+    "name": "iot-mqtt-handler",
+    "version": "1.0.0",
+    "description": "MQTT Handler for IoT Smart Garden - bridges ESP32 to backend",
+    "main": "handler.js",
+    "scripts": {
+        "start": "node handler.js"
+    },
+    "dependencies": {
+        "mqtt": "^5.3.4",
+        "mongodb": "^6.3.0",
+        "redis": "^4.6.12"
+    }
+}

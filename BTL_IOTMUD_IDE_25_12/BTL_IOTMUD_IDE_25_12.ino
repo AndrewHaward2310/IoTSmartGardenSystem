@@ -1,0 +1,170 @@
+#include <WiFi.h>
+#include <PubSubClient.h> // Cần cài thư viện này
+#include <DHT.h>
+#include <ArduinoJson.h>
+#include <ESP32Servo.h> 
+
+// ===================== CẤU HÌNH ĐỊNH DANH =====================
+const char* deviceID = "ESP32_P1"; 
+const char* devicePass = "12345678"; // Dùng làm User/Pass kết nối MQTT
+
+// ===================== CẤU HÌNH MẠNG & MQTT ===================
+const char* ssid = "iPhone"; 
+const char* password = "nguyen123";
+
+// IP của máy tính cài MQTT Broker (Mosquitto)
+const char* mqtt_server = "172.20.10.5"; 
+const int mqtt_port = 1883;
+
+// Các Topic để giao tiếp
+const char* topic_publish = "home/ESP32_P1/data"; // Gửi dữ liệu vào đây
+const char* topic_subscribe = "home/ESP32_P1/cmd"; // Nhận lệnh từ đây
+
+// ===================== PHẦN CỨNG ==============================
+#define DHTPIN 12
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+#define LIGHTPIN 13       
+#define LED_PIN 5         
+#define FAN_PIN 4         
+#define SERVO_PIN 18      // T đổi sang 18 cho an toàn (chân 1 là TX dễ lỗi)
+#define SERVO_PIN_RELAY 6 
+
+Servo doorServo;
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+unsigned long lastMsg = 0; // Biến đếm thời gian gửi tin
+
+// ===================== HÀM ĐIỀU KHIỂN (GIỮ NGUYÊN) ============
+void controlFan(int state) {
+  digitalWrite(FAN_PIN, state ? HIGH : LOW);
+  Serial.print("FAN: "); Serial.println(state ? "ON" : "OFF");
+}
+
+void controlLED(int state) {
+  digitalWrite(LED_PIN, state ? HIGH : LOW);
+  Serial.print("LED: "); Serial.println(state ? "ON" : "OFF");
+}
+
+void controlServo(int angle) {
+  if (angle < 0) angle = 0;
+  if (angle > 180) angle = 180;
+  doorServo.write(angle);
+  Serial.print("DOOR: "); Serial.println(angle);
+}
+
+// ===================== CALLBACK (NHẬN LỆNH TỪ SERVER) =========
+// Hàm này TỰ ĐỘNG CHẠY khi có tin nhắn từ Server gửi đến topic /cmd
+void callback(char* topic, byte* payload, unsigned int length) {
+  Serial.print("Nhan lenh tu topic: ");
+  Serial.println(topic);
+
+  // Chuyển payload thành chuỗi String
+  String message = "";
+  for (int i = 0; i < length; i++) {
+    message += (char)payload[i];
+  }
+  Serial.println("Noi dung: " + message);
+
+  // Phân tích JSON để điều khiển
+  DynamicJsonDocument doc(200);
+  DeserializationError error = deserializeJson(doc, message);
+
+  if (!error) {
+    if (doc.containsKey("led")) controlLED(doc["led"]);
+    if (doc.containsKey("fan")) controlFan(doc["fan"]);
+    if (doc.containsKey("door")) controlServo(doc["door"]);
+  } else {
+    Serial.println("Loi JSON!");
+  }
+}
+
+// ===================== KẾT NỐI LẠI MQTT =======================
+void reconnect() {
+  // Lặp đến khi kết nối được
+  while (!client.connected()) {
+    Serial.print("Dang ket noi MQTT...");
+    
+    // Kết nối với ID và Password (đúng logic bảo mật của m)
+    if (client.connect(deviceID, deviceID, devicePass)) { 
+      Serial.println("Thanh cong!");
+      
+      // Quan trọng: Kết nối xong phải Đăng ký (Subscribe) topic nhận lệnh ngay
+      client.subscribe(topic_subscribe);
+      Serial.println("Da dang ky nhan lenh");
+    } else {
+      Serial.print("That bai, rc=");
+      Serial.print(client.state());
+      Serial.println(" thu lai sau 5s");
+      delay(5000);
+    }
+  }
+}
+
+// ===================== SETUP ==================================
+void setup() {
+  Serial.begin(115200);
+
+  // Setup phần cứng
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(FAN_PIN, OUTPUT);
+  pinMode(SERVO_PIN_RELAY, OUTPUT);
+  pinMode(LIGHTPIN, INPUT);
+  dht.begin();
+  doorServo.attach(SERVO_PIN);
+  digitalWrite(SERVO_PIN_RELAY, HIGH);
+
+  // Kết nối WiFi
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nWiFi Connected");
+
+  // Cấu hình MQTT
+  client.setServer(mqtt_server, mqtt_port);
+  client.setCallback(callback); // Đăng ký hàm xử lý khi nhận tin
+}
+
+// ===================== LOOP ===================================
+void loop() {
+  // 1. Giữ kết nối MQTT
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop(); // Hàm này bắt buộc để nhận tin nhắn realtime
+
+  // 2. Gửi dữ liệu định kỳ (Không dùng delay để tránh block nhận lệnh)
+  unsigned long now = millis();
+  if (now - lastMsg > 5000) { // Mỗi 5 giây gửi 1 lần
+    lastMsg = now;
+
+    // Đọc cảm biến
+    float h = dht.readHumidity();
+    float t = dht.readTemperature();
+    int lightVal = digitalRead(LIGHTPIN) == LOW ? 100 : 0;
+
+    if (isnan(h) || isnan(t)) {
+      Serial.println("Loi doc DHT!");
+      return;
+    }
+
+    // Đóng gói JSON
+    // Lưu ý: MQTT không cần gửi ID/Pass trong JSON nữa vì đã xác thực lúc connect
+    // Nhưng t vẫn để ID ở đây cho App dễ phân biệt
+    String json = "{";
+    json += "\"id\":\"" + String(deviceID) + "\",";
+    json += "\"temp\":" + String(t) + ",";
+    json += "\"hum\":" + String(h) + ",";
+    json += "\"light\":" + String(lightVal);
+    json += "}";
+
+    // Gửi (Publish)
+    Serial.print("Gui tin: ");
+    Serial.println(json);
+    client.publish(topic_publish, json.c_str());
+  }
+}

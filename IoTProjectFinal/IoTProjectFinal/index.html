@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Overview - Smart Garden</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .dashboard-cards {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 24px;
+            width: 100%;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        .dash-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dash-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 217, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .dash-card-icon {
+            font-size: 3.5em;
+            margin-bottom: 16px;
+        }
+
+        .dash-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .dash-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95em;
+            margin-bottom: 16px;
+        }
+
+        .dash-card-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+        }
+
+        .stat-item i {
+            color: #00d9ff;
+        }
+
+        .dash-card-footer {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dash-card-footer .btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .add-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            background: transparent;
+        }
+
+        .add-card:hover {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .add-card i {
+            font-size: 3em;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 16px;
+        }
+
+        .add-card:hover i {
+            color: #00ff88;
+        }
+
+        .add-card span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1em;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2em;
+            background: linear-gradient(90deg, #fff, #00d9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quick-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .quick-stat {
+            text-align: center;
+        }
+
+        .quick-stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #00d9ff;
+        }
+
+        .quick-stat-label {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="logo">🌱</div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span class="nav-text">Overview</span>
+                </a>
+                <a href="gardens.html" class="nav-item">
+                    <i class="fas fa-seedling"></i>
+                    <span class="nav-text">Gardens</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span class="nav-text">History</span>
+                </a>
+                <a href="notification.html" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a href="account.html" class="nav-item">
+                    <i class="fas fa-user-cog"></i>
+                    <span class="nav-text">Account</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>📊 Dashboard Overview</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <div class="quick-stat-value" id="totalDashboards">3</div>
+                        <div class="quick-stat-label">Dashboards</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-value" id="totalDevices">5</div>
+                        <div class="quick-stat-label">Devices</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-value" id="activeCount">2</div>
+                        <div class="quick-stat-label">Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards Grid -->
+            <h2 class="section-title">🎛️ Your Dashboards</h2>
+            <section class="dashboard-cards" id="dashboardsGrid">
+
+                <!-- Dashboard 1 -->
+                <div class="dash-card" onclick="openDashboard(1)">
+                    <div class="dash-card-icon">🌿</div>
+                    <h3>Vườn Sân Thượng</h3>
+                    <p>Main rooftop garden with automatic irrigation</p>
+                    <div class="dash-card-stats">
+                        <span class="stat-item"><i class="fas fa-microchip"></i> 3 devices</span>
+                        <span class="stat-item"><i class="fas fa-wifi"></i> Online</span>
+                    </div>
+                    <span class="garden-card-status active">✅ Active</span>
+                    <div class="dash-card-footer">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openDashboard(1)">
+                            <i class="fas fa-tachometer-alt"></i> Open
+                        </button>
+                        <button class="btn" onclick="event.stopPropagation(); editDashboard(1)"
+                            style="background: var(--accent-orange); color: #000;">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard 2 -->
+                <div class="dash-card" onclick="openDashboard(2)">
+                    <div class="dash-card-icon">🌻</div>
+                    <h3>Vườn Ban Công</h3>
+                    <p>Balcony herb garden with light sensors</p>
+                    <div class="dash-card-stats">
+                        <span class="stat-item"><i class="fas fa-microchip"></i> 2 devices</span>
+                        <span class="stat-item"><i class="fas fa-wifi"></i> Online</span>
+                    </div>
+                    <span class="garden-card-status active">✅ Active</span>
+                    <div class="dash-card-footer">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openDashboard(2)">
+                            <i class="fas fa-tachometer-alt"></i> Open
+                        </button>
+                        <button class="btn" onclick="event.stopPropagation(); editDashboard(2)"
+                            style="background: var(--accent-orange); color: #000;">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard 3 -->
+                <div class="dash-card" onclick="openDashboard(3)">
+                    <div class="dash-card-icon">🌱</div>
+                    <h3>Nhà Kính Mini</h3>
+                    <p>Indoor greenhouse with climate control</p>
+                    <div class="dash-card-stats">
+                        <span class="stat-item"><i class="fas fa-microchip"></i> 4 devices</span>
+                        <span class="stat-item"><i class="fas fa-wifi-slash"></i> Offline</span>
+                    </div>
+                    <span class="garden-card-status pending">⏳ Pending</span>
+                    <div class="dash-card-footer">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openDashboard(3)">
+                            <i class="fas fa-tachometer-alt"></i> Open
+                        </button>
+                        <button class="btn" onclick="event.stopPropagation(); editDashboard(3)"
+                            style="background: var(--accent-orange); color: #000;">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add New Dashboard Card -->
+                <div class="dash-card add-card" onclick="addNewDashboard()">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add New Dashboard</span>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function openDashboard(id) {
+            localStorage.setItem('selectedDashboard', id);
+            window.location.href = 'dashboard_admin1.html';
+        }
+
+        function editDashboard(id) {
+            window.location.href = 'gardens.html?edit=' + id;
+        }
+
+        function addNewDashboard() {
+            window.location.href = 'gardens.html?action=create';
+        }
+    </script>
+</body>
+
+</html>
