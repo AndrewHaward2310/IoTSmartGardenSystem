@@ -66,8 +66,8 @@ apiClient.interceptors.response.use(
 // ============ API METHODS ============
 
 export const AuthApi = {
-  login: (username, password, role) =>
-    apiClient.post('/auth/login', { username, password, role }),
+  login: (username, password) =>
+    apiClient.post('/auth/login', { username, password }),
 
   register: (username, email, password) =>
     apiClient.post('/auth/register', { username, email, password }),

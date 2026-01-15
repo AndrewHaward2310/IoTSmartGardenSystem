@@ -84,24 +84,25 @@ CREATE INDEX idx_notifications_user ON notifications(user_id);
 
 -- ============ INSERT DEFAULT DATA ============
 -- Default admin user (password: admin123)
+-- Hash generated: bcrypt.hashSync('admin123', 10)
 INSERT INTO users (username, email, password_hash, role, status)
 VALUES (
     'admin',
     'admin@smartgarden.local',
-    '$2b$10$rQZ8K7E8qKvJ8X5Z5Z5Z5OeJZ8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z', -- Will be replaced with bcrypt hash
+    '$2a$10$Pltkpzs5AoMiUeYkmJ5kvyiDe2v0H0jKWS.x8h6TpKhZ5qE6xJHxu',
     'admin',
     'approved'
-) ON CONFLICT (username) DO NOTHING;
+) ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash;
 
 -- Default test user (password: user123)
 INSERT INTO users (username, email, password_hash, role, status)
 VALUES (
     'user1',
     'user1@smartgarden.local',
-    '$2b$10$rQZ8K7E8qKvJ8X5Z5Z5Z5OeJZ8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z',
+    '$2a$10$Pltkpzs5AoMiUeYkmJ5kvyiDe2v0H0jKWS.x8h6TpKhZ5qE6xJHxu',
     'user',
     'approved'
-) ON CONFLICT (username) DO NOTHING;
+) ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash;
 
 -- Default garden
 INSERT INTO gardens (name, location, status, owner_id)

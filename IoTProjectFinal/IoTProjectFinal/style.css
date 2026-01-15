@@ -281,8 +281,23 @@ body {
 .dashboard-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
 }
 
 .dashboard-header h1 {
@@ -294,6 +309,43 @@ body {
     background-clip: text;
 }
 
+.device-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+}
+
+.status-dot.online {
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.status-dot.offline {
+    background: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
 .time-display {
     font-size: 1.4em;
     font-weight: 500;
@@ -301,11 +353,186 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+.date-display {
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+
+/* ===== QUICK ACTIONS ===== */
+.quick-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.9em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.quick-btn:hover {
+    background: var(--card-bg-hover);
+    border-color: var(--accent-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 217, 255, 0.2);
+}
+
+.quick-btn.danger:hover {
+    border-color: var(--accent-red);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.2);
+}
+
+.quick-btn.auto {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.1));
+    border-color: var(--accent-purple);
+}
+
+.quick-btn.auto.active {
+    background: linear-gradient(135deg, var(--accent-purple), #8b5cf6);
+    color: white;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+}
+
+.quick-btn.schedule {
+    background: linear-gradient(135deg, rgba(255, 170, 0, 0.2), rgba(255, 170, 0, 0.1));
+    border-color: var(--accent-orange);
+}
+
 .section-title {
     font-size: 1.4em;
     font-weight: 600;
     margin-bottom: 20px;
     color: var(--text-secondary);
+}
+
+/* ===== ENHANCED CONTROL CARDS ===== */
+.control-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.control-card .card-info h3 {
+    font-size: 1.1em;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.card-subtitle {
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+}
+
+.power-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.power-indicator.on {
+    background: var(--accent-green);
+    box-shadow: 0 0 15px var(--accent-green);
+}
+
+.power-indicator.off {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Card Icon Animations */
+.pulse-glow {
+    animation: icon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.3) drop-shadow(0 0 10px rgba(255, 200, 0, 0.5));
+    }
+}
+
+.spin-on-hover:hover {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.water-drop {
+    animation: water-bounce 2s ease-in-out infinite;
+}
+
+@keyframes water-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Pump Card Special Styling */
+.pumb-card {
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), rgba(0, 100, 200, 0.1));
+}
+
+.pumb-card:hover {
+    border-color: rgba(0, 217, 255, 0.5);
+}
+
+/* LED Card Special Styling */
+.led-card {
+    background: linear-gradient(135deg, rgba(255, 200, 0, 0.05), rgba(255, 150, 0, 0.1));
+}
+
+.led-card:hover {
+    border-color: rgba(255, 200, 0, 0.5);
+}
+
+/* Fan Card Special Styling */
+.fan-card {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 200, 100, 0.1));
+}
+
+.fan-card:hover {
+    border-color: rgba(0, 255, 136, 0.5);
 }
 
 /* ===== GRID CONTAINER ===== */
@@ -326,6 +553,64 @@ body {
     .grid-container {
         grid-template-columns: 1fr !important;
     }
+}
+
+/* ===== SENSOR GRID (4 columns for balanced layout) ===== */
+.sensor-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 24px;
+    width: 100%;
+}
+
+@media (max-width: 1400px) {
+    .sensor-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .sensor-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ===== BRIGHT SENSOR VALUES ===== */
+.bright-value {
+    color: #ffffff !important;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 1),
+        0 0 20px rgba(255, 255, 255, 0.8),
+        0 0 30px rgba(255, 255, 255, 0.6),
+        0 0 40px rgba(0, 217, 255, 0.5) !important;
+    font-weight: 700 !important;
+    position: relative;
+    z-index: 2;
+}
+
+.temp-card .bright-value {
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 1),
+        0 0 20px rgba(255, 71, 87, 0.9),
+        0 0 30px rgba(255, 71, 87, 0.7),
+        0 0 40px rgba(255, 71, 87, 0.5) !important;
+}
+
+.humidity-card .bright-value {
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 1),
+        0 0 20px rgba(0, 217, 255, 0.9),
+        0 0 30px rgba(0, 217, 255, 0.7),
+        0 0 40px rgba(0, 217, 255, 0.5) !important;
+}
+
+/* Sensor number span - z-index to appear above dark circle bg */
+.sensor-number {
+    position: relative;
+    z-index: 10;
+    display: inline-block;
+    font-size: inherit;
+    font-weight: inherit;
 }
 
 /* ===== GLASSMORPHISM CARDS ===== */

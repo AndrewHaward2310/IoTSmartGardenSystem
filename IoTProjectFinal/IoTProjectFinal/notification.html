@@ -165,24 +165,7 @@
         }
     </style>
 
-    <script>
-        function markAllRead() {
-            alert("All notifications marked as read");
-        }
-
-        function dismissNotification(btn) {
-            const card = btn.closest('.notification-card');
-            card.style.animation = 'slideOut 0.3s ease';
-            setTimeout(() => card.remove(), 300);
-        }
-
-        // Check admin access for Account menu
-        const role = localStorage.getItem("userRole");
-        if (role !== "admin") {
-            const accountMenu = document.getElementById("accountMenu");
-            if (accountMenu) accountMenu.style.display = "none";
-        }
-    </script>
+    <script src="notification.js"></script>
 
 </body>
 

@@ -65,9 +65,38 @@
         <!-- ===== MAIN CONTENT ===== -->
         <main class="main-content">
             <header class="dashboard-header">
-                <h1>🌿 Smart Garden Dashboard</h1>
-                <div id="real-time-clock" class="time-display">--:--:--</div>
+                <div class="header-left">
+                    <h1>🌿 Smart Garden Dashboard</h1>
+                    <div class="device-status">
+                        <span class="status-dot online"></span>
+                        <span id="connection-status">ESP32 Connected</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div id="real-time-clock" class="time-display">--:--:--</div>
+                    <div class="date-display" id="current-date">--/--/----</div>
+                </div>
             </header>
+
+            <!-- ===== QUICK ACTIONS ===== -->
+            <section class="quick-actions">
+                <button class="quick-btn" onclick="toggleAllDevices(true)">
+                    <i class="fas fa-power-off"></i>
+                    <span>All ON</span>
+                </button>
+                <button class="quick-btn danger" onclick="toggleAllDevices(false)">
+                    <i class="fas fa-power-off"></i>
+                    <span>All OFF</span>
+                </button>
+                <button class="quick-btn auto" id="auto-mode-btn" onclick="toggleAutoMode()">
+                    <i class="fas fa-robot"></i>
+                    <span>Auto Mode</span>
+                </button>
+                <button class="quick-btn schedule" onclick="openScheduleModal()">
+                    <i class="fas fa-clock"></i>
+                    <span>Schedule</span>
+                </button>
+            </section>
 
             <!-- ===== CONTROL PANEL ===== -->
             <h2 class="section-title">🎮 Control Panel</h2>
@@ -75,52 +104,78 @@
 
                 <!-- LED Control -->
                 <div class="control-card led-card">
-                    <div class="card-icon">💡</div>
-                    <h3>LED Light</h3>
+                    <div class="card-header">
+                        <div class="card-icon pulse-glow">💡</div>
+                        <div class="card-info">
+                            <h3>LED Light</h3>
+                            <span class="card-subtitle">Indoor Lighting</span>
+                        </div>
+                    </div>
                     <div class="actuator-display">
                         <button id="led-btn" class="control-btn off" onclick="toggleDevice('led')">
                             Turn ON
                         </button>
                     </div>
-                    <p class="status" id="led-status">Status: OFF</p>
+                    <div class="card-footer">
+                        <p class="status" id="led-status">Status: OFF</p>
+                        <span class="power-indicator off"></span>
+                    </div>
                 </div>
 
                 <!-- FAN Control -->
                 <div class="control-card fan-card">
-                    <div class="card-icon">🌀</div>
-                    <h3>Ventilation Fan</h3>
+                    <div class="card-header">
+                        <div class="card-icon spin-on-hover">🌀</div>
+                        <div class="card-info">
+                            <h3>Ventilation Fan</h3>
+                            <span class="card-subtitle">Air Circulation</span>
+                        </div>
+                    </div>
                     <div class="actuator-display">
                         <button id="fan-btn" class="control-btn off" onclick="toggleDevice('fan')">
                             Turn ON
                         </button>
                     </div>
-                    <p class="status" id="fan-status">Status: OFF</p>
+                    <div class="card-footer">
+                        <p class="status" id="fan-status">Status: OFF</p>
+                        <span class="power-indicator off"></span>
+                    </div>
                 </div>
 
-                <!-- DOOR Control (Servo) -->
-                <div class="control-card door-card">
-                    <div class="card-icon">🚪</div>
-                    <h3>Garden Door</h3>
+                <!-- PUMP Control (Water Pump) -->
+                <div class="control-card pumb-card">
+                    <div class="card-header">
+                        <div class="card-icon water-drop">💧</div>
+                        <div class="card-info">
+                            <h3>Water Pump</h3>
+                            <span class="card-subtitle">Irrigation System</span>
+                        </div>
+                    </div>
                     <div class="actuator-display">
-                        <button id="door-btn" class="control-btn open" onclick="toggleDevice('door')">
-                            Open Door
+                        <button id="pumb-btn" class="control-btn off" onclick="toggleDevice('pumb')">
+                            Turn ON
                         </button>
                     </div>
-                    <p class="status" id="door-status">Status: CLOSED</p>
+                    <div class="card-footer">
+                        <p class="status" id="pumb-status">Status: OFF</p>
+                        <span class="power-indicator off"></span>
+                    </div>
                 </div>
 
             </section>
 
             <!-- ===== SENSOR PANEL ===== -->
             <h2 class="section-title" style="margin-top: 40px;">📊 Sensor Data</h2>
-            <section class="grid-container">
+            <section class="sensor-grid">
 
                 <!-- Temperature -->
                 <div class="data-card sensor-card temp-card">
                     <div class="card-icon">🌡️</div>
                     <h3>Temperature</h3>
                     <div class="value-box">
-                        <p class="large-circle-value" id="temp-value">--</p>
+                        <p class="large-circle-value">
+                            <span class="sensor-number bright-value" id="temp-value">--</span>
+                        </p>
                         <span class="unit">°C</span>
                     </div>
                 </div>
@@ -130,7 +185,9 @@
                     <div class="card-icon">💧</div>
                     <h3>Humidity</h3>
                     <div class="value-box">
-                        <p class="large-circle-value" id="humidity-value">--</p>
+                        <p class="large-circle-value">
+                            <span class="sensor-number bright-value" id="humidity-value">--</span>
+                        </p>
                         <span class="unit">%</span>
                     </div>
                 </div>

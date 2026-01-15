@@ -1,5 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  // ===== CLEAR SESSION ON LOGIN PAGE LOAD =====
+  // This ensures a fresh state after logout
+  localStorage.removeItem("userRole");
+  localStorage.removeItem("userToken");
+  localStorage.removeItem("selectedGarden");
+  localStorage.removeItem("selectedDashboard");
+
   // ===== SWITCH FORM =====
   const loginForm = document.getElementById("loginForm");
   const registerForm = document.getElementById("registerForm");
@@ -53,11 +60,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      localStorage.setItem("userRole", data.role);
-      
-      if (data.role === 'admin') {
+      // Handle both new API format (data.user.role) and legacy format (data.role)
+      const userRole = data.user?.role || data.role;
+      const userToken = data.token;
+
+      localStorage.setItem("userRole", userRole);
+      if (userToken) {
+        localStorage.setItem("userToken", userToken);
+      }
+
+      if (userRole === 'admin') {
         window.location.href = 'dashboard_admin1.html';
-      } else if (data.role === 'user') {
+      } else if (userRole === 'user') {
         window.location.href = 'dashboard_user1.html';
       } else {
         window.location.href = 'dashboard_viewer1.html';

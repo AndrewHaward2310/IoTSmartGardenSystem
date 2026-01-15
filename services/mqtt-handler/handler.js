@@ -115,12 +115,12 @@ async function sendCurrentStateToDevice(client, deviceId) {
         const state = await mongoDb.collection('realtime_state').findOne({ device_id: deviceId });
 
         // Nếu chưa có state, tạo mặc định
-        const devices = state?.devices || { led: 0, fan: 0, door: 0 };
+        const devices = state?.devices || { led: 0, fan: 0, pumb: 0 };
 
         const syncMessage = {
             led: devices.led ? 1 : 0,
             fan: devices.fan ? 1 : 0,
-            door: devices.door ? 1 : 0
+            pumb: devices.pumb ? 1 : 0
         };
 
         const topic = `home/${deviceId}/cmd`;
@@ -166,7 +166,7 @@ async function handleSensorData(deviceId, message) {
                     devices: {
                         led: parseInt(data.ledState) || 0,
                         fan: parseInt(data.fanState) || 0,
-                        door: parseInt(data.doorState) || 0
+                        pumb: parseInt(data.pumbState) || 0
                     },
                     is_online: true
                 }

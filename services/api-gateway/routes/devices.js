@@ -25,7 +25,7 @@ router.get('/', async (req, res) => {
             sensors: s.sensors || {},
             led: s.devices?.led ?? 0,
             fan: s.devices?.fan ?? 0,
-            door: s.devices?.door ?? 0
+            pumb: s.devices?.pumb ?? 0
         }));
 
         // If no real devices, return default state for ESP32_P1
@@ -37,7 +37,7 @@ router.get('/', async (req, res) => {
                     is_online: false,
                     led: false,
                     fan: false,
-                    door: false
+                    pumb: false
                 }]
             });
         }
@@ -63,14 +63,10 @@ router.post('/control', async (req, res) => {
             return res.status(400).json({ success: false, message: 'Device type required' });
         }
 
-        // Build MQTT message
+        // Build MQTT message - all devices use simple 0/1
         const mqttMessage = {};
         mqttMessage[deviceType] = deviceState ? 1 : 0;
 
-        // Special handling for door (servo angle)
-        if (deviceType === 'door') {
-            mqttMessage[deviceType] = deviceState ? 90 : 0; // 90° open, 0° closed
-        }
 
         const topic = `home/${device_id}/cmd`;
 

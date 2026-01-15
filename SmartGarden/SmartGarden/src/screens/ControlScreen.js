@@ -1,6 +1,6 @@
 // src/screens/ControlScreen.js
 /**
- * [CONTROL] Giao diện điều khiển thiết bị (LED, Quạt, Cửa).
+ * [CONTROL] Giao diện điều khiển thiết bị (LED, Quạt, Bơm).
  * - Logic phân quyền: Chỉ Admin/User được thao tác (Toggle). Viewer bị vô hiệu hóa (Disabled).
  * - Backend Note: Cần API POST để gửi lệnh điều khiển và GET để lấy trạng thái hiện tại.
  */
@@ -20,12 +20,12 @@ export default function ControlScreen() {
   const [devices, setDevices] = useState({
     fan: false,
     led: false,
-    door: false
+    pump: false
   });
 
   // Khi người dùng chọn vườn khác, reset trạng thái thiết bị (Demo)
   useEffect(() => {
-    setDevices({ fan: false, led: false, door: false });
+    setDevices({ fan: false, led: false, pump: false });
   }, [selectedGardenId]);
 
   const isReadOnly = userRole === 'viewer';
@@ -77,7 +77,7 @@ export default function ControlScreen() {
           <View style={{ marginLeft: 15 }}>
             <Text variant="titleMedium" style={{ fontWeight: 'bold' }}>{name}</Text>
             <Text variant="bodySmall" style={{ color: devices[keyName] ? color : 'gray' }}>
-              {devices[keyName] ? (keyName === 'door' ? 'ĐANG MỞ' : 'ĐANG BẬT') : (keyName === 'door' ? 'ĐANG ĐÓNG' : 'ĐANG TẮT')}
+              {devices[keyName] ? 'ĐANG BẬT' : 'ĐANG TẮT'}
             </Text>
           </View>
         </View>
@@ -122,7 +122,7 @@ export default function ControlScreen() {
 
         <DeviceItem name="Đèn LED Chiếu Sáng" icon="lightbulb-on" keyName="led" color="#FBC02D" />
         <DeviceItem name="Quạt Thông Gió" icon="fan" keyName="fan" color="#039BE5" />
-        <DeviceItem name="Cửa Ra Vào" icon={devices.door ? "door-open" : "door-closed"} keyName="door" color="#4CAF50" />
+        <DeviceItem name="Bơm Nước Tưới Cây" icon="water-pump" keyName="pump" color="#4CAF50" />
 
         {isReadOnly && selectedGardenId && (
           <Text style={styles.warningText}>

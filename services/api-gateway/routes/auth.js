@@ -54,16 +54,10 @@ router.post('/login', async (req, res) => {
             return res.status(400).json({ success: false, message: 'Username and password required' });
         }
 
-        // Find user
-        let query = 'SELECT * FROM users WHERE username = $1';
-        const params = [username];
-
-        if (role) {
-            query += ' AND role = $2';
-            params.push(role);
-        }
-
-        const result = await req.pgPool.query(query, params);
+        // Find user - don't filter by role, let user login with any role
+        // Backend will return user's actual role from database
+        const query = 'SELECT * FROM users WHERE username = $1';
+        const result = await req.pgPool.query(query, [username]);
 
         if (result.rows.length === 0) {
             return res.status(401).json({ success: false, message: 'Invalid credentials' });
@@ -220,6 +214,29 @@ router.put('/users/:id/approve', authMiddleware, async (req, res) => {
         res.json({ success: true, message: 'User approved' });
     } catch (err) {
         console.error('Approve user error:', err);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+// ============ DELETE /users/:id (Admin only) ============
+router.delete('/users/:id', authMiddleware, async (req, res) => {
+    try {
+        if (req.user.role !== 'admin') {
+            return res.status(403).json({ success: false, message: 'Admin access required' });
+        }
+
+        const { id } = req.params;
+
+        // Prevent deleting yourself
+        if (id === req.user.id) {
+            return res.status(400).json({ success: false, message: 'Cannot delete your own account' });
+        }
+
+        await req.pgPool.query('DELETE FROM users WHERE id = $1', [id]);
+
+        res.json({ success: true, message: 'User deleted' });
+    } catch (err) {
+        console.error('Delete user error:', err);
         res.status(500).json({ success: false, message: 'Server error' });
     }
 });

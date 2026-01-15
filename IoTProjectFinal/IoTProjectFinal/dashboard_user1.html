@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
     <div class="app-container">
 
@@ -17,9 +19,7 @@
             <nav class="sidebar-menu">
 
                 <!-- DASHBOARD -->
-                <a href="dashboard_user1.html"
-                class="nav-item has-submenu"
-                id="dashboardToggle">
+                <a href="dashboard_user1.html" class="nav-item has-submenu" id="dashboardToggle">
 
                     <i class="fas fa-chart-line"></i>
                     <span class="nav-text">Dashboard</span>
@@ -70,7 +70,16 @@
 
             <h2 class="section-title">Control Panel</h2>
             <section class="grid-container">
-                
+
+                <!-- LED Control -->
+                <div class="control-card large-card led-card">
+                    <h3>LED Light 💡</h3>
+                    <div class="actuator-display">
+                        <button id="led-btn" class="off" onclick="toggleActuator('led')">Turn ON</button>
+                    </div>
+                    <p class="status" id="led-status">Status: OFF</p>
+                </div>
+
                 <div class="control-card large-card fan-card">
                     <h3>Ventilation Fan 🍃</h3>
                     <div class="actuator-display">
@@ -79,20 +88,13 @@
                     <p class="status" id="fan-status">Status: OFF</p>
                 </div>
 
-                <div class="control-card large-card pump-card">
-                    <h3>Water Pump 🚰</h3>
+                <!-- PUMP Control -->
+                <div class="control-card large-card pumb-card">
+                    <h3>Water Pump 💧</h3>
                     <div class="actuator-display">
-                        <button id="pump-btn" class="off" onclick="toggleActuator('pump')">Turn ON</button>
+                        <button id="pumb-btn" class="off" onclick="toggleActuator('pumb')">Turn ON</button>
                     </div>
-                    <p class="status" id="pump-status">Status: OFF</p>
-                </div>
-                
-                <div class="control-card large-card door-card">
-                    <h3>Garden Door 🚪</h3>
-                    <div class="actuator-display">
-                        <button id="door-btn" class="open" onclick="toggleActuator('door')">Open Door</button>
-                    </div>
-                    <p class="status" id="door-status">Status: CLOSED</p>
+                    <p class="status" id="pumb-status">Status: OFF</p>
                 </div>
 
                 <div class="data-card sensor-card temp-card">
@@ -129,7 +131,7 @@
                 </div>
 
             </section>
-            
+
             <hr class="chart-separator">
 
             <section class="chart-section">
@@ -144,4 +146,5 @@
 
     <script src="dashboard_user1.js"></script>
 </body>
+
 </html>

@@ -122,7 +122,25 @@
                 </thead>
                 <tbody id="pendingAccountsBody">
                     <tr>
-                        <td colspan="4" style="text-align: center; color: var(--text-muted);">No pending accounts</td>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PENDING GARDENS -->
+            <h3 class="section-title">🌱 Pending Gardens</h3>
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>Garden Name</th>
+                        <th>Location</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingGardensBody">
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Loading...</td>
                     </tr>
                 </tbody>
             </table>
@@ -130,39 +148,6 @@
     </div>
 
     <script src="account.js"></script>
-    <script>
-        // Check admin access
-        const role = localStorage.getItem("userRole");
-        if (role !== "admin") {
-            alert("Access denied. Admin only.");
-            window.location.href = "dashboard_admin1.html";
-        }
-
-        function addAccount() {
-            const newRole = document.getElementById("newRole").value;
-            const username = document.getElementById("newUsername").value;
-            const email = document.getElementById("newEmail").value;
-            const password = document.getElementById("newPassword").value;
-
-            if (!newRole || !username || !email || !password) {
-                alert("Please fill all fields");
-                return;
-            }
-
-            alert(`Account created:\nUsername: ${username}\nEmail: ${email}\nRole: ${newRole}`);
-        }
-
-        function deleteAccount(username) {
-            if (confirm(`Delete account "${username}"?`)) {
-                alert(`Account "${username}" deleted`);
-            }
-        }
-
-        function filterAccounts() {
-            const search = document.getElementById("activeSearch").value.toLowerCase();
-            // Filter logic here
-        }
-    </script>
 
 </body>
 

@@ -1,8 +1,9 @@
 // ==============================
-// IoT Smart Garden - Admin Dashboard v2
+// IoT Smart Garden - Admin Dashboard v3
 // ==============================
-// Device Controls: LED, FAN, DOOR (matching ESP32 .ino)
+// Device Controls: LED, FAN, PUMB (matching ESP32 .ino)
 // Sensors: Temperature, Humidity, Light
+// Features: Quick Actions, Auto Mode, Scheduling
 
 // ============ CONFIGURATION ============
 const API_BASE = '/api';
@@ -19,8 +20,11 @@ const MAX_DATA_POINTS = 20;
 let deviceStates = {
     led: false,
     fan: false,
-    door: false // false = closed (0°), true = open (90°)
+    pumb: false // false = OFF, true = ON
 };
+
+// Auto mode state
+let autoModeEnabled = false;
 
 // ============ API FUNCTIONS ============
 async function fetchSensorData() {
@@ -86,13 +90,8 @@ async function toggleDevice(device) {
 
     if (!btn || !statusEl) return;
 
-    // Determine new state
-    let newState;
-    if (device === 'door') {
-        newState = btn.classList.contains('open'); // If "open" button, clicking opens door
-    } else {
-        newState = btn.classList.contains('off'); // If "off" button, clicking turns on
-    }
+    // Determine new state - all devices use same logic now
+    const newState = btn.classList.contains('off');
 
     // Update UI immediately (optimistic update)
     updateDeviceUI(device, newState);
@@ -111,33 +110,106 @@ async function toggleDevice(device) {
 function updateDeviceUI(device, isOn) {
     const btn = document.getElementById(`${device}-btn`);
     const statusEl = document.getElementById(`${device}-status`);
+    const powerIndicator = document.querySelector(`.${device}-card .power-indicator`);
 
     if (!btn || !statusEl) return;
 
-    if (device === 'door') {
-        if (isOn) {
-            btn.classList.remove('open');
-            btn.classList.add('close');
-            btn.textContent = 'Close Door';
-            statusEl.textContent = 'Status: OPEN (90°)';
-        } else {
-            btn.classList.remove('close');
-            btn.classList.add('open');
-            btn.textContent = 'Open Door';
-            statusEl.textContent = 'Status: CLOSED (0°)';
+    // All devices use same ON/OFF logic now
+    if (isOn) {
+        btn.classList.remove('off');
+        btn.classList.add('on');
+        btn.textContent = 'Turn OFF';
+        statusEl.textContent = 'Status: ON';
+        if (powerIndicator) {
+            powerIndicator.classList.remove('off');
+            powerIndicator.classList.add('on');
         }
     } else {
-        if (isOn) {
-            btn.classList.remove('off');
-            btn.classList.add('on');
-            btn.textContent = 'Turn OFF';
-            statusEl.textContent = 'Status: ON';
-        } else {
-            btn.classList.remove('on');
-            btn.classList.add('off');
-            btn.textContent = 'Turn ON';
-            statusEl.textContent = 'Status: OFF';
+        btn.classList.remove('on');
+        btn.classList.add('off');
+        btn.textContent = 'Turn ON';
+        statusEl.textContent = 'Status: OFF';
+        if (powerIndicator) {
+            powerIndicator.classList.remove('on');
+            powerIndicator.classList.add('off');
         }
+    }
+}
+
+// ============ QUICK ACTIONS ============
+async function toggleAllDevices(state) {
+    showToast(`Turning all devices ${state ? 'ON' : 'OFF'}...`, 'info');
+
+    const devices = ['led', 'fan', 'pumb'];
+    for (const device of devices) {
+        await sendDeviceCommand(device, state);
+        updateDeviceUI(device, state);
+        deviceStates[device] = state;
+    }
+
+    showToast(`All devices ${state ? 'ON' : 'OFF'}`, 'success');
+}
+
+function toggleAutoMode() {
+    autoModeEnabled = !autoModeEnabled;
+    const btn = document.getElementById('auto-mode-btn');
+
+    if (btn) {
+        if (autoModeEnabled) {
+            btn.classList.add('active');
+            showToast('Auto Mode: ON - Devices will respond to sensor data', 'success');
+        } else {
+            btn.classList.remove('active');
+            showToast('Auto Mode: OFF', 'info');
+        }
+    }
+}
+
+function openScheduleModal() {
+    showToast('Schedule feature coming soon!', 'info');
+}
+
+// Auto mode logic - runs during sensor updates
+function checkAutoModeActions(temp, humidity, light) {
+    if (!autoModeEnabled) return;
+
+    // Auto fan: turn on if temp > 30°C
+    if (temp > 30 && !deviceStates.fan) {
+        sendDeviceCommand('fan', true);
+        updateDeviceUI('fan', true);
+        deviceStates.fan = true;
+        showToast('Auto: Fan ON (High temp)', 'info');
+    } else if (temp < 28 && deviceStates.fan && autoModeEnabled) {
+        sendDeviceCommand('fan', false);
+        updateDeviceUI('fan', false);
+        deviceStates.fan = false;
+        showToast('Auto: Fan OFF (Normal temp)', 'info');
+    }
+
+    // Auto LED: turn on if light sensor is OFF (dark)
+    if (light < 50 && !deviceStates.led) {
+        sendDeviceCommand('led', true);
+        updateDeviceUI('led', true);
+        deviceStates.led = true;
+        showToast('Auto: LED ON (Dark detected)', 'info');
+    } else if (light >= 50 && deviceStates.led && autoModeEnabled) {
+        sendDeviceCommand('led', false);
+        updateDeviceUI('led', false);
+        deviceStates.led = false;
+        showToast('Auto: LED OFF (Light detected)', 'info');
+    }
+
+    // Auto pump: turn on if humidity < 40%
+    if (humidity < 40 && !deviceStates.pumb) {
+        sendDeviceCommand('pumb', true);
+        updateDeviceUI('pumb', true);
+        deviceStates.pumb = true;
+        showToast('Auto: Pump ON (Low humidity)', 'info');
+    } else if (humidity > 60 && deviceStates.pumb && autoModeEnabled) {
+        sendDeviceCommand('pumb', false);
+        updateDeviceUI('pumb', false);
+        deviceStates.pumb = false;
+        showToast('Auto: Pump OFF (Good humidity)', 'info');
     }
 }
 
@@ -186,6 +258,30 @@ async function updateSensorData() {
     humidityHistory.push(humidity);
 
     updateCharts();
+
+    // Check auto mode actions based on sensor data
+    checkAutoModeActions(parseFloat(temp), humidity, lightVal);
+
+    // Update connection status
+    updateConnectionStatus(!!data);
+}
+
+// Update device connection status
+function updateConnectionStatus(isOnline) {
+    const statusDot = document.querySelector('.status-dot');
+    const statusText = document.getElementById('connection-status');
+
+    if (statusDot && statusText) {
+        if (isOnline) {
+            statusDot.classList.remove('offline');
+            statusDot.classList.add('online');
+            statusText.textContent = 'ESP32 Connected';
+        } else {
+            statusDot.classList.remove('online');
+            statusDot.classList.add('offline');
+            statusText.textContent = 'ESP32 Offline';
+        }
+    }
 }
 
 function updateLightStatus(isOn) {
@@ -220,9 +316,9 @@ async function syncDeviceStatus() {
         deviceStates.fan = !!device.fan;
         updateDeviceUI('fan', !!device.fan);
     }
-    if (device.door !== undefined) {
-        deviceStates.door = !!device.door;
-        updateDeviceUI('door', !!device.door);
+    if (device.pumb !== undefined) {
+        deviceStates.pumb = !!device.pumb;
+        updateDeviceUI('pumb', !!device.pumb);
     }
 }
 
@@ -315,6 +411,14 @@ function updateTime() {
     }
 }
 
+function updateDate() {
+    const el = document.getElementById('current-date');
+    if (el) {
+        const options = { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' };
+        el.textContent = new Date().toLocaleDateString('vi-VN', options);
+    }
+}
+
 async function fetchWeather() {
     try {
         const res = await fetch(
@@ -383,12 +487,13 @@ function showToast(message, type = 'info') {
 
 // ============ INITIALIZATION ============
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🌱 Smart Garden Dashboard loaded');
+    console.log('🌱 Smart Garden Dashboard v3 loaded');
 
     initializeCharts();
     updateSensorData();
     fetchWeather();
     updateTime();
+    updateDate();
     syncDeviceStatus();
 
     // Start periodic updates

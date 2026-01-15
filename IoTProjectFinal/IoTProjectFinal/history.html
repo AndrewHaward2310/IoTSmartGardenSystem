@@ -128,20 +128,7 @@
         </main>
     </div>
 
-    <script>
-        function filterHistory() { alert("Filter History: Coming soon!"); }
-        function exportToExcel() { alert("Export Excel: Coming soon!"); }
-        function prevPage() { alert("Previous page"); }
-        function nextPage() { alert("Next page"); }
-        function changeRowsPerPage() { alert("Changed rows per page"); }
-
-        // Check admin access for Account menu
-        const role = localStorage.getItem("userRole");
-        if (role !== "admin") {
-            const accountMenu = document.getElementById("accountMenu");
-            if (accountMenu) accountMenu.style.display = "none";
-        }
-    </script>
+    <script src="history.js"></script>
 
 </body>
 

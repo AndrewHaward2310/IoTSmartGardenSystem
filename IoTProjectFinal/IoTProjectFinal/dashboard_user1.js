@@ -151,7 +151,8 @@ async function toggleActuator(actuatorId) {
 
     if (!btn || !statusP) return;
 
-    let newState = actuatorId === 'door' ? btn.classList.contains('open') : btn.classList.contains('off');
+    // All devices use same ON/OFF logic now
+    let newState = btn.classList.contains('off');
 
     const success = await sendDeviceCommand(actuatorId, newState);
 
@@ -160,30 +161,17 @@ async function toggleActuator(actuatorId) {
         return;
     }
 
-    if (actuatorId === 'door') {
-        if (newState) {
-            btn.classList.remove('open');
-            btn.classList.add('close');
-            btn.textContent = 'Close Door';
-            statusP.textContent = 'Status: OPEN';
-        } else {
-            btn.classList.remove('close');
-            btn.classList.add('open');
-            btn.textContent = 'Open Door';
-            statusP.textContent = 'Status: CLOSED';
-        }
+    // All devices use same ON/OFF UI
+    if (newState) {
+        btn.classList.remove('off');
+        btn.classList.add('on');
+        btn.textContent = 'Turn OFF';
+        statusP.textContent = 'Status: ON';
     } else {
-        if (newState) {
-            btn.classList.remove('off');
-            btn.classList.add('on');
-            btn.textContent = 'Turn OFF';
-            statusP.textContent = 'Status: ON';
-        } else {
-            btn.classList.remove('on');
-            btn.classList.add('off');
-            btn.textContent = 'Turn ON';
-            statusP.textContent = 'Status: OFF';
-        }
+        btn.classList.remove('on');
+        btn.classList.add('off');
+        btn.textContent = 'Turn ON';
+        statusP.textContent = 'Status: OFF';
     }
 }
 

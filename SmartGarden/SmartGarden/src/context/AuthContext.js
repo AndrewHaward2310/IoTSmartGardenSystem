@@ -67,11 +67,11 @@ export const AuthProvider = ({ children }) => {
       const { AuthApi } = require('../services/api');
 
       console.log('🔐 Logging in:', username);
-      const response = await AuthApi.login(username, password, 'admin');
+      const response = await AuthApi.login(username, password);
 
       if (response.data.success) {
         const userData = response.data.user || { username, role: response.data.role };
-        setUserRole(response.data.role || 'user');
+        setUserRole(userData.role || response.data.role || 'user');
         setUserInfo(userData);
         console.log('✅ Login success:', userData);
       } else {
@@ -81,16 +81,18 @@ export const AuthProvider = ({ children }) => {
       console.error('❌ Login error:', error.message);
 
       // Fallback to mock login for offline testing
-      if (username === 'admin' && password === '123') {
+      // Use same credentials as database: admin/admin123
+      if (username === 'admin' && password === 'admin123') {
         setUserRole('admin');
-        setUserInfo({ username: 'admin', id: 1 });
-        console.log('⚠️ Using offline mode');
-      } else if (username === 'testadmin' && password === 'test123') {
-        setUserRole('admin');
-        setUserInfo({ username: 'testadmin', id: 2 });
-        console.log('⚠️ Using offline mode');
+        setUserInfo({ username: 'admin', id: 1, role: 'admin' });
+        console.log('⚠️ Using offline mode (admin)');
+      } else if (password === '123456') {
+        // Generic user for testing
+        setUserRole('user');
+        setUserInfo({ username, id: 2, role: 'user' });
+        console.log('⚠️ Using offline mode (user)');
       } else {
-        Alert.alert('Lỗi', 'Không thể kết nối server. Kiểm tra kết nối mạng.');
+        Alert.alert('Lỗi', 'Sai tài khoản/mật khẩu hoặc không thể kết nối server.');
       }
     }
     setIsLoading(false);
