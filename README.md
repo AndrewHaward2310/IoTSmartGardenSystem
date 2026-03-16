@@ -148,10 +148,10 @@ docker-compose -f docker-compose.iot.yml logs -f
 
 ```batch
 # Start all services
-start-iot.bat
+scripts/start-iot.bat
 
 # Stop all services
-stop-iot.bat
+scripts/stop-iot.bat
 ```
 
 ### Access the System
@@ -216,10 +216,10 @@ user-management-api/
 │           └── services/
 │               └── api.js
 │
-├── BTL_IOTMUD_IDE_25_12.ino   # ESP32 Arduino code
+├── ESP32_Code/BTL_IOTMUD_IDE_25_12.ino   # ESP32 Arduino code
 │
-├── start-iot.bat              # Windows start script
-├── stop-iot.bat               # Windows stop script
+├── scripts/start-iot.bat              # Windows start script
+├── scripts/stop-iot.bat               # Windows stop script
 └── START.md                   # Quick start guide
 ```
 
@@ -299,7 +299,7 @@ Response:
 
 ### Update MQTT Broker IP
 
-Edit `BTL_IOTMUD_IDE_25_12.ino`:
+Edit `ESP32_Code/BTL_IOTMUD_IDE_25_12.ino`:
 
 ```cpp
 // Change to your computer's IP address
@@ -347,7 +347,7 @@ npm run dev
 ### Run Web Frontend Locally
 
 ```bash
-cd IoTProjectFinal/IoTProjectFinal
+cd IoTProjectFinal
 npm install
 npm start
 ```
@@ -355,7 +355,7 @@ npm start
 ### Run Mobile App
 
 ```bash
-cd SmartGarden/SmartGarden
+cd SmartGarden
 npm install
 npx expo start
 ```

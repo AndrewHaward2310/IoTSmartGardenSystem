@@ -140,7 +140,7 @@ services:
   # ============ FRONTEND ============
   web-frontend:
     build:
-      context: ./IoTProjectFinal/IoTProjectFinal
+      context: ./IoTProjectFinal
       dockerfile: Dockerfile
     container_name: iot-web-frontend
     restart: unless-stopped
@@ -148,7 +148,7 @@ services:
       - "8888:3000"
     volumes:
       # Mount local files for development - bypass build cache
-      - ./IoTProjectFinal/IoTProjectFinal:/app:ro
+      - ./IoTProjectFinal:/app:ro
       - /app/node_modules
     environment:
       - NODE_ENV=production
